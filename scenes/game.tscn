@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://dfq2iqhuccltx"]
+
+[ext_resource type="Script" uid="uid://4vxvmd16aeo1" path="res://scenes/game.gd" id="1_lbhrr"]
+[ext_resource type="Texture2D" uid="uid://doghmovcgeltw" path="res://graphics/map.png" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://dghd7rii024ea" path="res://scenes/player.tscn" id="2_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://6rt6j4h172du" path="res://scenes/Tree.tscn" id="3_lnu2h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lnu2h"]
+size = Vector2(20, 675)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbhrr"]
+size = Vector2(397, 20)
+
+[node name="Game" type="Node2D" unique_id=734489153]
+script = ExtResource("1_lbhrr")
+
+[node name="BG" type="Sprite2D" parent="." unique_id=655035408]
+texture = ExtResource("1_yqjtg")
+
+[node name="Borders" type="Node2D" parent="." unique_id=281059516]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Borders" unique_id=318352889]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/StaticBody2D" unique_id=1552230445]
+position = Vector2(-202, -8.5)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Borders" unique_id=1644469224]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/StaticBody2D2" unique_id=2125756624]
+position = Vector2(202, -10)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Borders" unique_id=318743926]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/StaticBody2D3" unique_id=1301018587]
+position = Vector2(-1.5, -330)
+shape = SubResource("RectangleShape2D_lbhrr")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Borders" unique_id=2102462790]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/StaticBody2D4" unique_id=1111128397]
+position = Vector2(0, 330)
+shape = SubResource("RectangleShape2D_lbhrr")
+
+[node name="FinishArea2D" type="Area2D" parent="Borders" unique_id=2125052976]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Borders/FinishArea2D" unique_id=1584317009]
+polygon = PackedVector2Array(-192, -319, -191, -143, 190, -142, 192, -318)
+
+[node name="Timer" type="Timer" parent="." unique_id=1506102924]
+
+[node name="CarTimer" type="Timer" parent="Timer" unique_id=2130913785]
+autostart = true
+
+[node name="Objects" type="Node2D" parent="." unique_id=870461351]
+
+[node name="Tree" parent="Objects" unique_id=1655568959 instance=ExtResource("3_lnu2h")]
+position = Vector2(78, 54)
+
+[node name="Player" parent="Objects" unique_id=2131102296 instance=ExtResource("2_lnu2h")]
+position = Vector2(22, 41)
+
+[node name="CarStartPositions" type="Node2D" parent="." unique_id=2078018378]
+
+[node name="Marker2D" type="Marker2D" parent="CarStartPositions" unique_id=961873852]
+position = Vector2(-201, 93)
+
+[node name="Marker2D2" type="Marker2D" parent="CarStartPositions" unique_id=346044487]
+position = Vector2(-203, 144)
+
+[node name="Marker2D3" type="Marker2D" parent="CarStartPositions" unique_id=1910554755]
+position = Vector2(-201, -24)
+
+[node name="Marker2D4" type="Marker2D" parent="CarStartPositions" unique_id=2110562222]
+position = Vector2(-197, -113)
+
+[node name="Marker2D5" type="Marker2D" parent="CarStartPositions" unique_id=1286206334]
+position = Vector2(200, -94)
+
+[node name="Marker2D6" type="Marker2D" parent="CarStartPositions" unique_id=1905112856]
+position = Vector2(199, 4)
+
+[node name="Marker2D7" type="Marker2D" parent="CarStartPositions" unique_id=1457499969]
+position = Vector2(200, 114)
+
+[node name="Marker2D8" type="Marker2D" parent="CarStartPositions" unique_id=2096769224]
+position = Vector2(202, 162)
+
+[connection signal="body_entered" from="Borders/FinishArea2D" to="." method="_on_finish_area_2d_body_entered"]
+[connection signal="timeout" from="Timer/CarTimer" to="." method="_on_car_timer_timeout"]
